@@ -1,3 +1,9 @@
+xserver-xlibre-video-nouveau (1:1.0.18.4-1) unstable; urgency=medium
+
+  * New upstream version 1.0.18.4
+
+ -- NexusSfan <nexussfan@duck.com>  Thu, 04 Dec 2025 16:03:38 -0800
+
 xserver-xlibre-video-nouveau (1:1.0.18.3-1) unstable; urgency=medium
 
   * New upstream version 1.0.18.3
