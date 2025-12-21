@@ -19,13 +19,12 @@
  * OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
-#ifdef HAVE_CONFIG_H
 #include "config.h"
-#endif
+
+#include <X11/extensions/Xv.h>
 
 #include "xf86xv.h"
-#include <X11/extensions/Xv.h>
+#include "regionstr.h"
 #include "exa.h"
 #include "damage.h"
 #include "dixstruct.h"

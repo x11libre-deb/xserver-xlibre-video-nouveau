@@ -1,9 +1,7 @@
 #ifndef __NV_INCLUDE_H__
 #define __NV_INCLUDE_H__
 
-#ifdef HAVE_CONFIG_H
 #include "config.h"
-#endif
 
 #include <string.h>
 #include <math.h>
@@ -49,16 +47,8 @@
 #include "xf86Cursor.h"
 #include "xf86DDC.h"
 
-#include "region.h"
-
 #include <X11/extensions/randr.h>
-
-#ifdef HAVE_XEXTPROTO_71
 #include <X11/extensions/dpmsconst.h>
-#else
-#define DPMS_SERVER
-#include <X11/extensions/dpms.h>
-#endif
 
 #define NV_DMA_DEBUG 0
 
