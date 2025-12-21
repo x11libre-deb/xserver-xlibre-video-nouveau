@@ -22,10 +22,10 @@
 
 # Initialize Autoconf
 AC_PREREQ([2.60])
-AC_INIT([xf86-video-nouveau],
-        [1.0.18],
-        [https://gitlab.freedesktop.org/xorg/driver/xf86-video-nouveau/-/issues/],
-        [xf86-video-nouveau])
+AC_INIT([xlibre-xf86-video-nouveau],
+        [25.0.0],
+        [https://github.com/X11Libre/xf86-video-nouveau/issues],
+        [xlibre-xf86-video-nouveau])
 
 AC_DEFINE_UNQUOTED([NV_DRIVER_DATE],
                    [$(echo -n \";git log |head -3|tail -1|tr -d '\n';echo -n \")],
@@ -43,18 +43,14 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 
 # Require X.Org macros 1.8 or later for MAN_SUBSTS set by XORG_MANPAGE_SECTIONS
 m4_ifndef([XORG_MACROS_VERSION],
-          [m4_fatal([must install xorg-macros 1.8 or later before running autoconf/autogen
-           Hint: either install from source, https://gitlab.freedesktop.org/xorg/util/macros.git or,
-           depending on you distribution, try package 'xutils-dev' or 'xorg-x11-util-macros'])])
+          [m4_fatal([must install xorg-macros 1.8 or later before running autoconf/autogen])])
 
 XORG_MACROS_VERSION(1.8)
 XORG_DEFAULT_OPTIONS
 
 # Require X.Org server macros (i.e. XORG_DRIVER_CHECK_EXT) to check for required modules
 m4_ifndef([XORG_DRIVER_CHECK_EXT],
-          [m4_fatal([must install xorg-server macros before running autoconf/autogen
-           Hint: either install from source, https://gitlab.freedesktop.org/xorg/xserver.git or,
-           depending on your distribution, try package 'xserver-xorg-dev' or 'xorg-x11-server-devel'])])
+          [m4_fatal([must install xorg-server macros before running autoconf/autogen])])
 
 # Initialize libtool
 LT_INIT([disable-static])
@@ -82,16 +78,12 @@ PKG_CHECK_MODULES(LIBDRM_NOUVEAU, [libdrm_nouveau >= 2.4.25])
 
 # Obtain compiler/linker options for the driver dependencies
 PKG_CHECK_MODULES(XORG, [xorg-server >= 1.18] xproto fontsproto $REQUIRED_MODULES)
-PKG_CHECK_MODULES(XEXT, [xextproto >= 7.0.99.1],
-		  HAVE_XEXTPROTO_71="yes"; AC_DEFINE(HAVE_XEXTPROTO_71, 1, [xextproto 7.1 available]),
-		  HAVE_XEXTPROTO_71="no")
-AM_CONDITIONAL(HAVE_XEXTPROTO_71, [ test "$HAVE_XEXTPROTO_71" = "yes" ])
-
+PKG_CHECK_MODULES(XEXT, [xextproto >= 7.0.99.1])
 PKG_CHECK_MODULES([PCIACCESS], [pciaccess >= 0.10])
 
 PKG_CHECK_MODULES(LIBUDEV, [libudev], [LIBUDEV=yes], [LIBUDEV=no])
 if test "x$LIBUDEV" = xyes; then
-	AC_DEFINE(HAVE_LIBUDEV, 1, [libudev support])
+    AC_DEFINE(HAVE_LIBUDEV, 1, [libudev support])
 fi
 AM_CONDITIONAL(LIBUDEV, [ test "x$LIBUDEV" = "xyes" ] )
 
@@ -110,20 +102,13 @@ CFLAGS="$CFLAGS $XORG_CFLAGS"
 AC_SUBST([CFLAGS])
 AC_SUBST([moduledir])
 
-DRIVER_NAME=nouveau
-AC_SUBST([DRIVER_NAME])
-
 AC_CHECK_DECL(xf86CursorResetCursor,
               [AC_DEFINE(HAVE_XF86_CURSOR_RESET_CURSOR, 1,
               [Have xf86CursorResetCursor API])], [],
               [#include <xorg-server.h>
                #include <xf86Cursor.h>])
 
-AC_CONFIG_FILES([
-	Makefile
-	src/Makefile
-	man/Makefile
-])
+AC_CONFIG_FILES([Makefile src/Makefile man/Makefile])
 AC_OUTPUT
 
 dnl
@@ -134,12 +119,10 @@ echo "        prefix:              $prefix"
 echo "        exec_prefix:         $exec_prefix"
 echo "        libdir:              $libdir"
 echo "        includedir:          $includedir"
-
 echo ""
 echo "        CFLAGS:              $CFLAGS"
 echo "        CXXFLAGS:            $CXXFLAGS"
 echo "        Macros:              $DEFINES"
-
 echo ""
 echo "        Run '${MAKE-make}' to build xf86-video-nouveau"
 echo ""
