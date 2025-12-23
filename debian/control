@@ -13,8 +13,8 @@ Build-Depends:
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 Homepage: https://github.com/X11Libre
-Vcs-Git: https://github.com/xlibre-deb/xserver-xlibre-video-nouveau.git
-Vcs-Browser: https://github.com/xlibre-deb/xserver-xlibre-video-nouveau
+Vcs-Git: https://github.com/xlibre-debian/xserver-xlibre-video-nouveau.git
+Vcs-Browser: https://github.com/xlibre-debian/xserver-xlibre-video-nouveau
 
 Package: xserver-xlibre-video-nouveau
 Architecture: linux-any
